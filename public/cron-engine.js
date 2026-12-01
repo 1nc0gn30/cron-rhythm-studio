@@ -1,5 +1,5 @@
 /**
- * CronRhythm Studio v2.6.0 — Verified Pure-JS POSIX / Quartz Cron Engine
+ * CronRhythm Studio v2.7.0 — Verified Pure-JS POSIX / Quartz Cron Engine
  * Zero external dependencies. Runs identically in browser (window.CronRhythmEngine)
  * and Node.js (CommonJS / ESM tests).
  * Engineered by Neal Frazier Tech (@1nc0gn30) • NullAI Platform
@@ -13,7 +13,7 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
 
-  const VERSION = '2.6.0';
+  const VERSION = '2.7.0';
 
   const MACROS = {
     '@yearly': '0 0 1 1 *',
@@ -795,6 +795,78 @@
     };
   }
 
+  function icsEscape(text) {
+    return String(text || '')
+      .replace(/\\/g, '\\\\')
+      .replace(/;/g, '\\;')
+      .replace(/,/g, '\\,')
+      .replace(/\r?\n/g, '\\n');
+  }
+
+  const __enc = typeof TextEncoder !== 'undefined' ? new TextEncoder() : null;
+  function __bytes(s) {
+    if (__enc) return __enc.encode(s).length;
+    let n = 0;
+    for (const ch of String(s)) { const c = ch.codePointAt(0); n += c < 0x80 ? 1 : c < 0x800 ? 2 : c < 0x10000 ? 3 : 4; }
+    return n;
+  }
+
+  function icsFold(line) {
+    // RFC 5545 §3.1: fold lines longer than 75 octets with CRLF + single space.
+    const out = [];
+    let rest = String(line || '');
+    while (__bytes(rest) > 75) {
+      let cut = 75;
+      while (cut > 0 && __bytes(rest.slice(0, cut)) > 75) cut--;
+      out.push(rest.slice(0, cut));
+      rest = ' ' + rest.slice(cut);
+    }
+    out.push(rest);
+    return out.join('\r\n');
+  }
+
+  function icsStamp(date) {
+    const p = (n, l) => String(n).padStart(l === undefined ? 2 : l, '0');
+    return `${date.getUTCFullYear()}${p(date.getUTCMonth() + 1)}${p(date.getUTCDate())}T${p(date.getUTCHours())}${p(date.getUTCMinutes())}${p(date.getUTCSeconds())}Z`;
+  }
+
+  function exportRunsToIcs(exprOrAst, opts) {
+    const o = opts || {};
+    const count = Math.max(1, Math.min(50, parseInt(o.count, 10) || 25));
+    const durationMin = Math.max(1, Math.min(24 * 60, parseInt(o.durationMinutes, 10) || 30));
+    const start = o.startDate instanceof Date ? o.startDate : new Date(o.startDate || Date.now());
+    if (isNaN(start.getTime())) return { isValid: false, error: 'Invalid startDate for ICS export.' };
+    let runs;
+    try {
+      runs = getNextRuns(exprOrAst, { count, startDate: start, timezone: 'UTC' });
+    } catch (e) {
+      return { isValid: false, error: 'Could not compute run times: ' + (e && e.message ? e.message : String(e)) };
+    }
+    if (!runs.length) return { isValid: false, error: 'No upcoming runs for this expression.' };
+    const summary = icsEscape(o.summary || ('Cron job (' + (typeof exprOrAst === 'string' ? exprOrAst : 'schedule') + ')'));
+    const stamp = icsStamp(new Date());
+    const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//NullAITech//CronRhythm Studio//EN', 'CALSCALE:GREGORIAN'];
+    runs.forEach((dt, i) => {
+      const end = new Date(dt.getTime() + durationMin * 60000);
+      lines.push('BEGIN:VEVENT');
+      lines.push(`UID:cron-rhythm-${dt.getTime()}-${i}@nullaitech`);
+      lines.push(`DTSTAMP:${stamp}`);
+      lines.push(`DTSTART:${icsStamp(dt)}`);
+      lines.push(`DTEND:${icsStamp(end)}`);
+      lines.push(`SUMMARY:${summary}`);
+      lines.push(`DESCRIPTION:${icsEscape(o.description || ('Scheduled run ' + (i + 1) + ' of ' + runs.length))}`);
+      lines.push('END:VEVENT');
+    });
+    lines.push('END:VCALENDAR');
+    return {
+      isValid: true,
+      eventCount: runs.length,
+      firstRun: runs[0].toISOString(),
+      lastRun: runs[runs.length - 1].toISOString(),
+      ics: lines.map(icsFold).join('\r\n') + '\r\n',
+    };
+  }
+
   function getTzParts(date, tzName) {
     const fmt = new Intl.DateTimeFormat('en-US', {
       timeZone: tzName,
@@ -981,6 +1053,7 @@
     calculateHeatmap,
     toggleHourInExpression,
     transpileCron,
+    exportRunsToIcs,
     buildExportBundle,
     auditDstClient,
     auditFleetClient,

@@ -53,7 +53,7 @@ from .timezone_auditor import (
 )
 from .transpiler import transpile_all, transpile_cron
 
-__version__ = "2.6.0"
+__version__ = "2.7.0"
 
 MAX_BODY_BYTES = 1_048_576  # 1 MiB strict POST body limit
 DEFAULT_ALLOWED_CORS_PORTS = (5174, 3000)
@@ -894,7 +894,7 @@ def cmd_test(args: argparse.Namespace) -> int:
 
 
 # ============================================================================
-# Hardened Loopback Web UI & REST API Server (v2.6.0)
+# Hardened Loopback Web UI & REST API Server (v2.7.0)
 # ============================================================================
 
 

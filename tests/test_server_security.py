@@ -177,7 +177,7 @@ def test_mcp_config_and_export_bundle_endpoints(live_server_port):
     assert st == 200
     _assert_security_headers(hdrs)
     data = json.loads(raw)
-    assert data["version"] == __version__ == "2.6.0"
+    assert data["version"] == __version__ == "2.7.0"
     assert data["tool_count"] == 12
     assert "/home/" not in raw.decode("utf-8")
 
@@ -185,7 +185,7 @@ def test_mcp_config_and_export_bundle_endpoints(live_server_port):
     assert st == 200
     _assert_security_headers(hdrs)
     bundle = json.loads(raw)
-    assert bundle["version"] == "2.6.0"
+    assert bundle["version"] == "2.7.0"
     assert "OnCalendar=Mon..Fri *-*-* 04:30:00" in bundle["timer_unit"]
     assert "[Service]" in bundle["service_unit"]
     assert "30 4 * * 1-5" in bundle["crontab_entry"]
@@ -211,12 +211,12 @@ def test_cli_and_tui_zero_home_leaks_and_real_braille():
     r_cli = subprocess.run([sys.executable, str(cli_bin), "--json"], capture_output=True, text=True, check=True)
     assert "/home/" not in r_cli.stdout
     cli_data = json.loads(r_cli.stdout)
-    assert cli_data["version"] == "2.6.0"
+    assert cli_data["version"] == "2.7.0"
 
     r_tui = subprocess.run([sys.executable, str(tui_bin), "--expr", "30 4 * * 1-5", "--json"], capture_output=True, text=True, check=True)
     assert "/home/" not in r_tui.stdout
     tui_data = json.loads(r_tui.stdout)
-    assert tui_data["version"] == "2.6.0"
+    assert tui_data["version"] == "2.7.0"
     assert tui_data["is_valid"] is True
     assert "OnCalendar=Mon..Fri *-*-* 04:30:00" in tui_data["systemd_oncalendar"]
     assert any(0x2800 <= ord(ch) <= 0x28FF for ch in tui_data["braille_matrix_24x7"]["Mon"])

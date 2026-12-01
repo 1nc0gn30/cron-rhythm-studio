@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""CronRhythm Studio v2.6.0 — Real Unicode U+2800 Braille Cron Rhythm TUI.
+"""CronRhythm Studio v2.7.0 — Real Unicode U+2800 Braille Cron Rhythm TUI.
 
 Imports cron_rhythm_studio directly to parse cron ASTs, render live 24x7 Unicode
 Braille execution heatmaps, project upcoming runs, emit systemd OnCalendar specs,
@@ -16,7 +16,7 @@ import sys
 import urllib.request
 from typing import Any, Dict, List
 
-VERSION = "2.6.0"
+VERSION = "2.7.0"
 BRAILLE_BASE = 0x2800
 HEALTH_URL = "http://127.0.0.1:5174/health"
 

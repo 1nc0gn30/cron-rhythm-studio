@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""CronRhythm Studio v2.6.0 — Unified ZothOS & Local CLI Wrapper.
+"""CronRhythm Studio v2.7.0 — Unified ZothOS & Local CLI Wrapper.
 
 Resolves its runtime root dynamically (/opt/cron-rhythm-studio -> script-relative repo
 -> $CRON_RHYTHM_HOME -> ~/NullAITech/cron-rhythm-studio) with zero hardcoded user paths.
@@ -19,7 +19,7 @@ import urllib.request
 TOOL_ID = "cron-rhythm-studio"
 TOOL_REPO = "cron-rhythm-studio"
 TOOL_NAME = "CronRhythm Studio"
-TOOL_VERSION = "2.6.0"
+TOOL_VERSION = "2.7.0"
 TOOL_CATEGORY = "Automation"
 TOOL_PORT = 5174
 STUDIO_URL = f"http://127.0.0.1:3000/tools/{TOOL_ID}"
