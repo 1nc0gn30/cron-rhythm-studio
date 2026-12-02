@@ -3,23 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CronRhythm Studio v2.7.0 | POSIX/Quartz Cron AST Parser, 24x7 Heatmap &amp; Transpiler</title>
+  <title>CronRhythm Studio v2.8.0 | POSIX/Quartz Cron AST Parser, 24x7 Heatmap &amp; Transpiler</title>
   <meta name="description" content="Zero-egress Cron AST parser, 24x7 interactive rhythm heatmap, DST anomaly auditor, fleet thundering-herd optimizer, world timezone board, and multi-dialect transpiler across Kubernetes, GitHub Actions, AWS EventBridge, Systemd, and Quartz.">
 
   <!-- OpenGraph / Twitter Cards -->
-  <meta property="og:title" content="CronRhythm Studio v2.7.0 | Cron AST Parser, DST Auditor &amp; Transpiler">
+  <meta property="og:title" content="CronRhythm Studio v2.8.0 | Cron AST Parser, DST Auditor &amp; Transpiler">
   <meta property="og:description" content="Parse POSIX/Quartz cron schedules, audit DST anomalies and fleet collisions, inspect interactive 24x7 rhythm heatmaps, and export Systemd, Kubernetes, EventBridge, and GitHub Actions configs with zero external egress.">
   <meta property="og:url" content="https://cronrhythm.nullai.tech">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://cronrhythm.nullai.tech/assets/banner.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="CronRhythm Studio v2.7.0 AST Parser, 24x7 Heatmap and Multi-Dialect Transpiler">
+  <meta property="og:image:alt" content="CronRhythm Studio v2.8.0 AST Parser, 24x7 Heatmap and Multi-Dialect Transpiler">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@1nc0gn30">
   <meta name="twitter:creator" content="@1nc0gn30">
   <meta name="twitter:image" content="https://cronrhythm.nullai.tech/assets/banner.png">
-  <meta name="twitter:image:alt" content="CronRhythm Studio v2.7.0 AST Parser, 24x7 Heatmap and Multi-Dialect Transpiler">
+  <meta name="twitter:image:alt" content="CronRhythm Studio v2.8.0 AST Parser, 24x7 Heatmap and Multi-Dialect Transpiler">
   <link rel="canonical" href="https://cronrhythm.nullai.tech">
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon.png">
@@ -33,7 +33,7 @@
       {
         "@type": ["WebApplication", "SoftwareApplication"],
         "name": "CronRhythm Studio",
-        "softwareVersion": "2.7.0",
+        "softwareVersion": "2.8.0",
         "url": "https://cronrhythm.nullai.tech",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "Linux, macOS, Windows, Web",
@@ -65,10 +65,10 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "What does CronRhythm Studio v2.7.0 include?",
+            "name": "What does CronRhythm Studio v2.8.0 include?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "CronRhythm Studio v2.7.0 provides a verified POSIX/Quartz cron AST parser supporting macros (@daily, @reboot), named days/months, leap years, and DOM/DOW OR semantics, alongside an interactive 24x7 heatmap, multi-dialect transpiler (Systemd, Kubernetes, GitHub Actions, AWS EventBridge, Quartz), DST anomaly auditor, fleet thundering-herd optimizer, world timezone flight board, and 12 Python stdlib MCP tools."
+              "text": "CronRhythm Studio v2.8.0 provides a verified POSIX/Quartz cron AST parser supporting macros (@daily, @reboot), named days/months, leap years, and DOM/DOW OR semantics, alongside an interactive 24x7 heatmap, multi-dialect transpiler (Systemd, Kubernetes, GitHub Actions, AWS EventBridge, Quartz), DST anomaly auditor, fleet thundering-herd optimizer, world timezone flight board, and 12 Python stdlib MCP tools."
             }
           },
           {
@@ -756,7 +756,7 @@
     <div class="brand">
       <img src="/assets/icon.png" alt="CronRhythm Studio Chronometer Icon" class="brand-icon">
       <div class="title-group">
-        <h1>CronRhythm Studio <span class="pill">v2.7.0</span></h1>
+        <h1>CronRhythm Studio <span class="pill">v2.8.0</span></h1>
         <p>POSIX/Quartz AST Parser, 24x7 Heatmap, DST Auditor &amp; Transpiler</p>
       </div>
     </div>
@@ -826,6 +826,7 @@
           <div class="card-title">MULTI-DIALECT TRANSPILER</div>
           <div style="display: flex; gap: 0.45rem; flex-wrap: wrap;">
             <button type="button" class="btn btn-cyan" id="copySpecBtn">Copy Spec</button>
+            <button type="button" class="btn btn-cyan" id="btnCopySchedLink" title="Copy shareable link to this schedule" aria-label="Copy shareable schedule link">⧉ Copy Schedule Link</button>
             <button type="button" class="btn btn-gold" id="downloadBundleBtn">Download Bundle</button>
             <button type="button" class="btn btn-cyan" id="downloadIcsBtn" title="Download next 25 runs as an .ics calendar file">Download .ics</button>
           </div>
@@ -949,7 +950,7 @@
 
   <footer>
     <div style="font-weight: 800; color: var(--text-main);">
-      CronRhythm Studio v2.7.0 · 100% Free &amp; Open-Access (MIT License)
+      CronRhythm Studio v2.8.0 · 100% Free &amp; Open-Access (MIT License)
     </div>
     <div>
       Engineered by <a href="https://github.com/1nc0gn30/cron-rhythm-studio" target="_blank" rel="noopener noreferrer">Neal Frazier Tech (@1nc0gn30)</a>
@@ -1305,7 +1306,7 @@
             const h = await r.json();
             backendLive = true;
             badge.className = 'pill pill-emerald';
-            badge.textContent = `:5174 API LIVE (v${h.version || '2.7.0'})`;
+            badge.textContent = `:5174 API LIVE (v${h.version || '2.8.0'})`;
             const pr = await fetch('/api/presets');
             if (pr.ok) {
               const pData = await pr.json();
@@ -1388,6 +1389,60 @@
           }
         });
 
+        // --- Shareable Schedule Links (?expr=&tz=) — one-shot prefill, never auto-runs beyond the normal boot evaluation ---
+        const CRON_TZS = ['UTC', 'Local'];
+        let __schedLinkConsumed = false;
+
+        function selectTzMode(mode) {
+          if (CRON_TZS.indexOf(mode) === -1 || typeof evalTzMode === 'undefined') return false;
+          evalTzMode = mode;
+          const lbl = document.getElementById('tzModeBtn');
+          if (lbl) lbl.textContent = 'TZ: ' + mode;
+          return true;
+        }
+
+        function applySchedFromURL() {
+          if (__schedLinkConsumed) return;
+          __schedLinkConsumed = true;
+          let params = null;
+          try {
+            params = new URLSearchParams(window.location.search);
+          } catch (e) { return; }
+          const tz = params.get('tz');
+          if (tz) selectTzMode(tz.charAt(0).toUpperCase() + tz.slice(1).toLowerCase() === 'Local' ? 'Local' : (tz.toUpperCase() === 'UTC' ? 'UTC' : null));
+          const expr = params.get('expr');
+          if (expr !== null && expr !== '') {
+            const input = document.getElementById('cronExpr');
+            if (input) input.value = expr.slice(0, 200);
+          }
+        }
+
+        function copySchedLink(btn) {
+          const q = new URLSearchParams();
+          const input = document.getElementById('cronExpr');
+          if (input && input.value.trim()) q.set('expr', input.value.trim().slice(0, 200));
+          if (typeof evalTzMode === 'string' && CRON_TZS.indexOf(evalTzMode) !== -1) q.set('tz', evalTzMode.toLowerCase());
+          const url = window.location.origin + window.location.pathname + (q.toString() ? '?' + q.toString() : '');
+          const done = () => { if (btn) { const o = btn.textContent; btn.textContent = '✓ Link Copied'; setTimeout(() => { btn.textContent = o; }, 2000); } };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done).catch(() => showToast('Copy failed — clipboard permission denied.'));
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = url;
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+              document.execCommand('copy');
+              done();
+            } catch (e) {
+              showToast('Copy failed — clipboard unavailable.');
+            }
+            ta.remove();
+          }
+        }
+
+        document.getElementById('btnCopySchedLink').addEventListener('click', function () { copySchedLink(this); });
+
         document.getElementById('downloadBundleBtn').addEventListener('click', () => {
           const expr = document.getElementById('cronExpr').value.trim();
           const bundle = Engine.buildExportBundle(expr, { name: 'cron-rhythm-job', tz: evalTzMode });
@@ -1447,10 +1502,12 @@
         document.getElementById('runTzBoardBtn').addEventListener('click', runTzBoard);
         document.getElementById('presetSearchInput').addEventListener('input', (e) => renderPresetCatalog(e.target.value));
 
+        applySchedFromURL();
+
         const tutorial = window.createSovereignTutorial
           ? window.createSovereignTutorial({
               toolId: 'cron-rhythm-studio',
-              toolName: 'CronRhythm Studio v2.7.0',
+              toolName: 'CronRhythm Studio v2.8.0',
               tagline: 'POSIX/Quartz AST Parser, Interactive 24x7 Heatmap & Multi-Dialect Transpiler',
               accentColor: '#D4AF37',
               steps: [

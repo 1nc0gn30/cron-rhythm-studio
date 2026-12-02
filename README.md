@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/hero-banner.svg" alt="CronRhythm Studio v2.7.0 — Cron AST Parser, 24x7 Rhythm Matrix, Transpiler & DST Auditor" width="100%" />
+  <img src="assets/hero-banner.svg" alt="CronRhythm Studio v2.8.0 — Cron AST Parser, 24x7 Rhythm Matrix, Transpiler & DST Auditor" width="100%" />
 </p>
 
-# CronRhythm Studio (`v2.7.0`)
+# CronRhythm Studio (`v2.8.0`)
 
 **Zero-dependency Python 3.9+ stdlib & in-browser POSIX/Quartz cron AST parser, natural-language humanizer, interactive 24x7 weekly rhythm heatmap, multi-job thundering-herd optimizer, Daylight Saving Time (DST) anomaly auditor, cross-dialect transpiler, Unicode Braille TUI, and 12-tool MCP server.**
 
@@ -10,6 +10,7 @@
 - **Default Loopback Endpoint**: `http://127.0.0.1:5174` (on-demand loopback daemon)
 - **Runtime Dependencies**: Zero external Python runtime packages (100% Python `stdlib`) and zero external CDN/font egress
 - **License**: MIT (100% free and open-access)
+- **Shareable links**: `?expr=&tz=` deep-link any schedule (allowlisted zone, 200-char cap, one-shot prefill)
 
 ---
 
@@ -23,7 +24,7 @@
 
 ```text
 src/cron_rhythm_studio/
-├── __init__.py            # Public package exports & unified v2.7.0 version
+├── __init__.py            # Public package exports & unified v2.8.0 version
 ├── models.py              # Typed dataclasses for AST, NextRunItem, RhythmMatrix, Fleet, Transpile
 ├── parser.py              # 5/6/7-field & @macro cron lexer, bounds validator, and AST builder
 ├── timeline_engine.py     # DST-aware next/prev run calculator, jitter & schedule diff engine
@@ -152,7 +153,7 @@ Enforces strict loopback `Host` allowlist (`403` JSON on DNS-rebinding), exact-p
 
 | Method | Endpoint | Description |
 | :--- | :--- | :--- |
-| `GET` / `HEAD` | `/health`, `/api/health` | Service health status and `v2.7.0` JSON |
+| `GET` / `HEAD` | `/health`, `/api/health` | Service health status and `v2.8.0` JSON |
 | `GET` | `/api/diagnostics` | Host platform and timezone runtime telemetry |
 | `GET` | `/api/parse?expr=...` | Parse cron expression into AST JSON |
 | `GET` | `/api/humanize?expr=...` | Return English description and field breakdown |
