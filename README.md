@@ -12,7 +12,9 @@
 - **License**: MIT (100% free and open-access)
 - **Shareable links**: `?expr=&tz=` deep-link any schedule (allowlisted zone, 200-char cap, one-shot prefill)
 
----
+| Runtime deps | Python | Loopback endpoint | License |
+| :---: | :---: | :---: | :---: |
+| 0 external packages | 3.9+ | `http://127.0.0.1:5174` | MIT |
 
 ## Overview
 
@@ -119,6 +121,8 @@ cron-rhythm-studio mcp
 
 ### Model Context Protocol (MCP) — 12 Tools
 
+The `cron-rhythm mcp` subcommand runs a JSON-RPC 2.0 stdio server (`cron-rhythm-studio`, protocol `2024-11-05`). Register it with:
+
 ```json
 {
   "mcpServers": {
@@ -145,7 +149,7 @@ cron-rhythm-studio mcp
 | `cron_preset_catalog` | Return full categorized preset catalog metadata |
 | `cron_diagnostics` | Inspect host OS, Python runtime, and timezone database availability |
 
----
+The web UI served by `serve` follows Google Material 3 styling (`public/atelier.css`, `public/wave.css`, `public/zoth-theme.css`).
 
 ## Hardened Loopback HTTP API (`127.0.0.1:5174`)
 
@@ -182,7 +186,9 @@ node --test tests/test_cron_engine.mjs
 cron-rhythm-studio test
 ```
 
----
+- **Zoth Studio v2 Dossier**: [https://zoth.nullai.tech/tools/cron-rhythm-studio](https://zoth.nullai.tech/tools/cron-rhythm-studio)
+- **Default Loopback Endpoint**: `http://127.0.0.1:5174`
+- **Runtime Dependencies**: Zero external Python runtime packages (100% Python `stdlib`)
 
 ## Support
 
