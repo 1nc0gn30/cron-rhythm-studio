@@ -238,18 +238,19 @@ def _build_export_bundle(expr: str, name: str = "cron-rhythm-job", command: str 
         f"[Install]\n"
         f"WantedBy=timers.target\n"
     )
+    safe_tz = re.sub(r"[^a-zA-Z0-9_/+\-]", "", str(tz or "UTC"))[:64]
     service_unit = (
         f"[Unit]\n"
         f"Description=CronRhythm Studio Service ({slug})\n"
         f"After=network-online.target\n\n"
         f"[Service]\n"
         f"Type=oneshot\n"
-        f"Environment=TZ={re.sub(r'[^a-zA-Z0-9_/+\\-]', '', str(tz or 'UTC'))[:64]}\n"
+        f"Environment=TZ={safe_tz}\n"
         f"ExecStart={safe_cmd}\n"
     )
     crontab_entry = (
         f"# CronRhythm Studio v{__version__} — {humanize_cron(ast)}\n"
-        f"CRON_TZ={re.sub(r'[^a-zA-Z0-9_/+\\-]', '', str(tz or 'UTC'))[:64]}\n"
+        f"CRON_TZ={safe_tz}\n"
         f"{tr_unix.output_syntax} {safe_cmd} >> /var/log/{slug}.log 2>&1\n"
     )
     return {
